@@ -7,7 +7,7 @@ import androidx.core.app.NotificationCompat
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.shivas.finance.navigator.R
+import android.R as AndroidR
 import com.shivas.finance.navigator.data.repository.PredictionRepository
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -60,7 +60,7 @@ class NotificationWorker @AssistedInject constructor(
         val content = "BUY: ${buyPredictions.size} stocks | SELL: ${sellPredictions.size} stocks"
         
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(AndroidR.drawable.ic_dialog_info)
             .setContentTitle(title)
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

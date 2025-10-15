@@ -5,7 +5,7 @@ import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
 import androidx.core.app.NotificationCompat
-import com.shivas.finance.navigator.R
+import android.R as AndroidR
 import com.shivas.finance.navigator.data.model.StockPrediction
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -50,7 +50,7 @@ class NotificationHelper @Inject constructor() {
         val content = "BUY: ${buyPredictions.size} | SELL: ${sellPredictions.size} | HOLD: ${predictions.size - buyPredictions.size - sellPredictions.size}"
         
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(AndroidR.drawable.ic_dialog_info)
             .setContentTitle(title)
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -74,7 +74,7 @@ class NotificationHelper @Inject constructor() {
         val content = "${prediction.action} ${prediction.symbol} - ${(prediction.confidence * 100).toInt()}% confidence"
         
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(AndroidR.drawable.ic_dialog_info)
             .setContentTitle(title)
             .setContentText(content)
             .setPriority(NotificationCompat.PRIORITY_MAX)

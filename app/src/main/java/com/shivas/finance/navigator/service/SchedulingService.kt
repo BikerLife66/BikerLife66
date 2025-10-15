@@ -4,8 +4,8 @@ import android.content.Context
 import androidx.work.*
 import com.shivas.finance.navigator.worker.NewsAnalysisWorker
 import com.shivas.finance.navigator.worker.NotificationWorker
-import java.time.LocalDateTime
-import java.time.LocalTime
+import java.util.Calendar
+import java.util.Date
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,15 +15,15 @@ class SchedulingService @Inject constructor() {
     
     companion object {
         private val SCHEDULED_TIMES = listOf(
-            LocalTime.of(8, 15),
-            LocalTime.of(8, 30),
-            LocalTime.of(8, 45),
-            LocalTime.of(11, 0),
-            LocalTime.of(11, 15),
-            LocalTime.of(11, 45),
-            LocalTime.of(15, 0),
-            LocalTime.of(15, 15),
-            LocalTime.of(15, 30)
+            Pair(8, 15),
+            Pair(8, 30),
+            Pair(8, 45),
+            Pair(11, 0),
+            Pair(11, 15),
+            Pair(11, 45),
+            Pair(15, 0),
+            Pair(15, 15),
+            Pair(15, 30)
         )
         
         private const val NEWS_ANALYSIS_WORK_NAME = "news_analysis_work"
@@ -37,7 +37,7 @@ class SchedulingService @Inject constructor() {
         workManager.cancelUniqueWork(NEWS_ANALYSIS_WORK_NAME)
         
         // Schedule for each time
-        SCHEDULED_TIMES.forEach { scheduledTime ->
+        SCHEDULED_TIMES.forEach { (hour, minute) ->
             val constraints = Constraints.Builder()
                 .setRequiredNetworkType(NetworkType.CONNECTED)
                 .build()
@@ -45,13 +45,13 @@ class SchedulingService @Inject constructor() {
             val workRequest = PeriodicWorkRequestBuilder<NewsAnalysisWorker>(
                 1, TimeUnit.DAYS
             )
-                .setInitialDelay(calculateInitialDelay(scheduledTime))
+                .setInitialDelay(calculateInitialDelay(hour, minute))
                 .setConstraints(constraints)
                 .addTag("news_analysis")
                 .build()
             
             workManager.enqueueUniqueWork(
-                "${NEWS_ANALYSIS_WORK_NAME}_${scheduledTime.hour}_${scheduledTime.minute}",
+                "${NEWS_ANALYSIS_WORK_NAME}_${hour}_${minute}",
                 ExistingWorkPolicy.REPLACE,
                 workRequest
             )
@@ -65,8 +65,9 @@ class SchedulingService @Inject constructor() {
         workManager.cancelUniqueWork(NOTIFICATION_WORK_NAME)
         
         // Schedule notifications 5 minutes after each news analysis
-        SCHEDULED_TIMES.forEach { scheduledTime ->
-            val notificationTime = scheduledTime.plusMinutes(5)
+        SCHEDULED_TIMES.forEach { (hour, minute) ->
+            val notificationHour = if (minute + 5 >= 60) (hour + 1) % 24 else hour
+            val notificationMinute = (minute + 5) % 60
             
             val constraints = Constraints.Builder()
                 .setRequiredNetworkType(NetworkType.CONNECTED)
@@ -75,31 +76,34 @@ class SchedulingService @Inject constructor() {
             val workRequest = PeriodicWorkRequestBuilder<NotificationWorker>(
                 1, TimeUnit.DAYS
             )
-                .setInitialDelay(calculateInitialDelay(notificationTime))
+                .setInitialDelay(calculateInitialDelay(notificationHour, notificationMinute))
                 .setConstraints(constraints)
                 .addTag("notification")
                 .build()
             
             workManager.enqueueUniqueWork(
-                "${NOTIFICATION_WORK_NAME}_${notificationTime.hour}_${notificationTime.minute}",
+                "${NOTIFICATION_WORK_NAME}_${notificationHour}_${notificationMinute}",
                 ExistingWorkPolicy.REPLACE,
                 workRequest
             )
         }
     }
     
-    private fun calculateInitialDelay(scheduledTime: LocalTime): Long {
-        val now = LocalDateTime.now()
-        val today = now.toLocalDate()
-        val scheduledDateTime = today.atTime(scheduledTime)
+    private fun calculateInitialDelay(hour: Int, minute: Int): Long {
+        val now = Calendar.getInstance()
+        val scheduledTime = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, minute)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
         
-        val delay = if (scheduledDateTime.isAfter(now)) {
-            java.time.Duration.between(now, scheduledDateTime).toMillis()
+        val delay = if (scheduledTime.after(now)) {
+            scheduledTime.timeInMillis - now.timeInMillis
         } else {
             // If time has passed today, schedule for tomorrow
-            val tomorrow = today.plusDays(1)
-            val tomorrowScheduled = tomorrow.atTime(scheduledTime)
-            java.time.Duration.between(now, tomorrowScheduled).toMillis()
+            scheduledTime.add(Calendar.DAY_OF_MONTH, 1)
+            scheduledTime.timeInMillis - now.timeInMillis
         }
         
         return delay

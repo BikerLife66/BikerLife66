@@ -4,8 +4,9 @@ import com.shivas.finance.navigator.data.api.MarketauxApiService
 import com.shivas.finance.navigator.data.model.NewsArticle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.util.Date
+import java.text.SimpleDateFormat
+import java.util.Locale
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -20,11 +21,11 @@ class NewsRepository @Inject constructor(
     
     suspend fun getLatestNews(): Result<List<NewsArticle>> = withContext(Dispatchers.IO) {
         try {
-            val currentTime = LocalDateTime.now()
-            val oneHourAgo = currentTime.minusHours(1)
+            val currentTime = Date()
+            val oneHourAgo = Date(currentTime.time - 60 * 60 * 1000) // 1 hour ago
             
-            val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
-            val publishedAfter = oneHourAgo.format(formatter)
+            val formatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+            val publishedAfter = formatter.format(oneHourAgo)
             
             val response = apiService.getNews(
                 apiToken = API_TOKEN,

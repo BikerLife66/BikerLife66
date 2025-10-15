@@ -6,7 +6,7 @@ import com.shivas.finance.navigator.data.model.StockPrediction
 import com.shivas.finance.navigator.data.model.WinLossRecord
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
-import java.time.LocalDateTime
+import java.util.Date
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -56,7 +56,7 @@ class PredictionRepository @Inject constructor(
             incorrectPredictions = incorrectPredictions,
             winRate = winRate,
             totalGainLoss = averageGainLoss * totalExecuted,
-            lastUpdated = LocalDateTime.now()
+            lastUpdated = Date()
         )
         
         winLossRecordDao.insertRecord(record)
@@ -91,8 +91,8 @@ class PredictionRepository @Inject constructor(
     }
     
     suspend fun cleanupOldPredictions() {
-        val cutoffDate = LocalDateTime.now().minusDays(30)
-        val formatter = java.time.format.DateTimeFormatter.ISO_LOCAL_DATE_TIME
-        stockPredictionDao.deleteOldPredictions(cutoffDate.format(formatter))
+        val cutoffDate = Date(System.currentTimeMillis() - 30L * 24 * 60 * 60 * 1000) // 30 days ago
+        val formatter = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", java.util.Locale.getDefault())
+        stockPredictionDao.deleteOldPredictions(formatter.format(cutoffDate))
     }
 }

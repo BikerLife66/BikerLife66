@@ -2,20 +2,27 @@ package com.shivas.finance.navigator.data.database
 
 import androidx.room.TypeConverter
 import com.shivas.finance.navigator.data.model.PredictionAction
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import java.util.Date
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class Converters {
-    private val formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME
+    private val formatter = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
     
     @TypeConverter
-    fun fromLocalDateTime(value: LocalDateTime?): String? {
-        return value?.format(formatter)
+    fun fromDate(value: Date?): String? {
+        return value?.let { formatter.format(it) }
     }
     
     @TypeConverter
-    fun toLocalDateTime(value: String?): LocalDateTime? {
-        return value?.let { LocalDateTime.parse(it, formatter) }
+    fun toDate(value: String?): Date? {
+        return value?.let { 
+            try {
+                formatter.parse(it)
+            } catch (e: Exception) {
+                null
+            }
+        }
     }
     
     @TypeConverter

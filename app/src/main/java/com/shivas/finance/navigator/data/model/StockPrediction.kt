@@ -2,7 +2,7 @@ package com.shivas.finance.navigator.data.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
-import java.time.LocalDateTime
+import java.util.Date
 
 @Parcelize
 data class StockPrediction(
@@ -16,7 +16,7 @@ data class StockPrediction(
     val reasoning: String,
     val predictedPrice: Double? = null,
     val currentPrice: Double? = null,
-    val createdAt: LocalDateTime = LocalDateTime.now(),
+    val createdAt: Date = Date(),
     val isExecuted: Boolean = false,
     val actualPrice: Double? = null,
     val actualGainLoss: Double? = null,
@@ -35,5 +35,5 @@ data class WinLossRecord(
     val incorrectPredictions: Int = 0,
     val winRate: Float = 0.0f,
     val totalGainLoss: Double = 0.0,
-    val lastUpdated: LocalDateTime = LocalDateTime.now()
+    val lastUpdated: Date = Date()
 ) : Parcelable

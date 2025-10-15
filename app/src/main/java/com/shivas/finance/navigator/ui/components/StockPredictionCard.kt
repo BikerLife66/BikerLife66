@@ -16,6 +16,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.shivas.finance.navigator.data.model.PredictionAction
 import com.shivas.finance.navigator.data.model.StockPrediction
+import com.shivas.finance.navigator.ui.theme.SuccessGreen
+import com.shivas.finance.navigator.ui.theme.ErrorRed
+import com.shivas.finance.navigator.ui.theme.WarningOrange
 
 @Composable
 fun StockPredictionCard(
