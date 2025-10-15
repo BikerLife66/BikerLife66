@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme colors -->
+    <color name="background_dark">#121212</color>
+    <color name="on_background_dark">#E0E0E0</color>
+    <color name="surface_dark">#1E1E1E</color>
+    <color name="on_surface_dark">#E0E0E0</color>
+    <color name="surface_variant_dark">#2C2C2C</color>
+    <color name="on_surface_variant_dark">#B0B0B0</color>
+    <color name="outline_dark">#404040</color>
+    
+    <!-- Inverse Colors for Dark Theme -->
+    <color name="surface_inverse_dark">#FFFFFF</color>
+    <color name="on_surface_inverse_dark">#000000</color>
+    <color name="primary_inverse_dark">#000000</color>
+    
+    <!-- Error colors for dark theme -->
+    <color name="error_red_light">#FFCDD2</color>
+    <color name="error_red_dark">#D32F2F</color>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Finance Navigator Colors -->
+    <color name="primary_blue">#2196F3</color>
+    <color name="primary_blue_light">#BBDEFB</color>
+    <color name="primary_blue_dark">#1976D2</color>
+    
+    <color name="primary_purple">#9C27B0</color>
+    <color name="primary_purple_light">#E1BEE7</color>
+    <color name="primary_purple_dark">#7B1FA2</color>
+    
+    <color name="primary_orange">#FF9800</color>
+    <color name="primary_orange_light">#FFE0B2</color>
+    <color name="primary_orange_dark">#F57C00</color>
+    
+    <color name="success_green">#4CAF50</color>
+    <color name="error_red">#F44336</color>
+    <color name="warning_orange">#FF9800</color>
+    <color name="info_blue">#2196F3</color>
+    
+    <!-- Surface Colors -->
+    <color name="background">#FFFFFF</color>
+    <color name="on_background">#000000</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#000000</color>
+    <color name="surface_variant">#F5F5F5</color>
+    <color name="on_surface_variant">#666666</color>
+    <color name="outline">#CCCCCC</color>
+    
+    <!-- Inverse Colors -->
+    <color name="surface_inverse">#000000</color>
+    <color name="on_surface_inverse">#FFFFFF</color>
+    <color name="primary_inverse">#FFFFFF</color>
+    
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>
